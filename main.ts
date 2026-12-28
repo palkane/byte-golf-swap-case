@@ -1,2 +1,2 @@
-f=require('fs');[n]=f.readdirSync('/input')
-f.writeFileSync('/output/'+n.slice(0,-2)+'out',f.readFileSync('/input/'+n).map(c=>c^32*(((c|32)-97>>>0)<26)))
+import { globSync, readFileSync, writeFileSync } from 'node:fs';
+globSync('/input/*').map(file => writeFileSync(file.split('in').join('out'), readFileSync(file, 'utf8').replace(/([^\n])([^\n])/gu, '$2$1')));
